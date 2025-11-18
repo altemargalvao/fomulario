@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato - WebSolutions</title>
+    <style>
+        :root {
+            --azul-profissional: #2563eb;
+            --cinza-elegante: #64748b;
+            --laranja-energetico: #f59e0b;
+            --verde-confianca: #10b981;
+            --erro-alerta: #ef4444;
+            --cinza-claro: #f8fafc;
+            --cinza-escuro: #334155;
+            --branco: #ffffff;
+            --sombra: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transicao: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-form {
+            background: var(--branco);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        fieldset {
+            border: 2px solid var(--cinza-claro);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: var(--transicao);
+            background: var(--cinza-claro);
+        }
+
+        fieldset:hover {
+            border-color: var(--azul-profissional);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.1);
+        }
+
+        legend {
+            font-weight: 700;
+            color: var(--azul-profissional);
+            padding: 0 15px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, var(--azul-profissional), #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--cinza-escuro);
+            transition: var(--transicao);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transicao);
+            background: var(--branco);
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--azul-profissional);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            transform: translateY(-1px);
+        }
+
+        input:valid:not(:placeholder-shown) {
+            border-color: var(--verde-confianca);
+        }
+
+        input:invalid:not(:placeholder-shown) {
+            border-color: var(--erro-alerta);
+        }
+
+        /* Estilização do select personalizada */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 20px;
+            padding-right: 45px;
+            cursor: pointer;
+        }
+
+        /* Checkbox personalizado */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkbox-group label {
+            position: relative;
+            padding-left: 35px;
+            cursor: pointer;
+            margin: 0;
+            font-weight: 500;
+            color: var(--cinza-elegante);
+        }
+
+        .checkbox-group label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--cinza-elegante);
+            border-radius: 6px;
+            transition: var(--transicao);
+            background: var(--branco);
+        }
+
+        .checkbox-group input[type="checkbox"]:checked + label::before {
+            background-color: var(--laranja-energetico);
+            border-color: var(--laranja-energetico);
+        }
+
+        .checkbox-group input[type="checkbox"]:checked + label::after {
+            content: '✓';
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Botões */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicao);
+            min-width: 140px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--azul-profissional), #1d4ed8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+            background: linear-gradient(135deg, #1d4ed8, var(--azul-profissional));
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--cinza-elegante), #475569);
+            color: white;
+            box-shadow: 0 4px 15px rgba(100, 116, 139, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4);
+            background: linear-gradient(135deg, #475569, var(--cinza-elegante));
+        }
+
+        /* Mensagens de erro */
+        .error-message {
+            color: var(--erro-alerta);
+            font-size: 14px;
+            margin-top: 5px;
+            display: block;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: var(--transicao);
+        }
+
+        input:invalid:not(:placeholder-shown) ~ .error-message,
+        textarea:invalid:not(:placeholder-shown) ~ .error-message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Indicador de campo obrigatório */
+        label[for]:after {
+            content: " *";
+            color: var(--erro-alerta);
+        }
+
+        label[for="telefone"]:after,
+        label[for="newsletter"]:after {
+            content: "";
+        }
+
+        /* Estados de foco com acessibilidade */
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--laranja-energetico);
+            outline-offset: 2px;
+        }
+
+        /* Animações de loading nos botões */
+        .btn-primary:disabled,
+        .btn-secondary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .contact-form {
+                padding: 25px;
+            }
+            
+            fieldset {
+                padding: 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .checkbox-group {
+                margin: 20px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .contact-form {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            fieldset {
+                padding: 15px;
+            }
+            
+            input[type="text"],
+            input[type="email"],
+            input[type="tel"],
+            select,
+            textarea {
+                padding: 12px;
+            }
+        }
+
+        /* Efeitos de placeholder animado */
+        .form-group {
+            position: relative;
+        }
+
+        .form-group input:focus + label,
+        .form-group textarea:focus + label,
+        .form-group select:focus + label {
+            color: var(--azul-profissional);
+        }
+
+        /* Destaque visual para campos preenchidos */
+        input:valid:not(:placeholder-shown),
+        textarea:valid:not(:placeholder-shown),
+        select:valid {
+            background: linear-gradient(90deg, var(--branco) 95%, var(--verde-confianca) 100%);
+        }
+
+        /* Tooltip para campos (acessibilidade) */
+        .form-group:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            background: var(--cinza-escuro);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transicao);
+            pointer-events: none;
+        }
+
+        .form-group:hover::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Header da empresa */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .company-logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--azul-profissional), var(--laranja-energetico));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .company-tagline {
+            color: var(--cinza-elegante);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* Mensagem de sucesso */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: var(--verde-confianca);
+            color: white;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* Loading state */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="company-logo">WebSolutions</div>
+            <div class="company-tagline">Soluções digitais para o seu negócio</div>
+        </div>
+        
+        <!-- ⭐ ALTERAÇÃO PRINCIPAL: Adicionado "netlify" no formulário -->
+        <form id="contactForm" class="contact-form" netlify name="contact">
+            <!-- Campo honeypot para proteção contra spam -->
+            <p style="display: none;">
+                <label>Não preencha este campo: <input name="bot-field"></label>
+            </p>
+            
+            <fieldset>
+                <legend>Informações Pessoais</legend>
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" name="nome" required>
+                    <span class="error-message">Por favor, insira seu nome completo</span>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="error-message">Por favor, insira um e-mail válido</span>
+                </div>
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone">
+                </div>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Mensagem</legend>
+                <div class="form-group">
+                    <label for="assunto">Assunto *</label>
+                    <select id="assunto" name="assunto" required>
+                        <option value="">Selecione um assunto</option>
+                        <option value="orcamento">Orçamento</option>
+                        <option value="duvida">Dúvida</option>
+                        <option value="sugestao">Sugestão</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem *</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Descreva sua mensagem aqui..."></textarea>
+                    <span class="error-message">Por favor, insira uma mensagem</span>
+                </div>
+            </fieldset>
+            
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="newsletter" name="newsletter">
+                <label for="newsletter">Desejo receber newsletter</label>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    <span class="btn-text">Enviar Mensagem</span>
+                    <span class="btn-loading" style="display: none;">Enviando...</span>
+                </button>
+                <button type="reset" class="btn-secondary">Limpar</button>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                ✅ Mensagem enviada com sucesso! Entraremos em contato em breve.
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoading = submitBtn.querySelector('.btn-loading');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Mostrar estado de loading
+                submitBtn.disabled = true;
+                btnText.style.display = 'none';
+                btnLoading.style.display = 'inline';
+                form.classList.add('loading');
+                
+                // Simular envio assíncrono (Netlify processa automaticamente)
+                setTimeout(() => {
+                    // Mostrar mensagem de sucesso
+                    successMessage.style.display = 'block';
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Restaurar estado normal do botão
+                    submitBtn.disabled = false;
+                    btnText.style.display = 'inline';
+                    btnLoading.style.display = 'none';
+                    form.classList.remove('loading');
+                    
+                    // Resetar formulário após 5 segundos
+                    setTimeout(() => {
+                        form.reset();
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                }, 2000);
+            });
+            
+            // Adicionando máscara para telefone
+            document.getElementById('telefone').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 11) {
+                    if (value.length > 2 && value.length <= 6) {
+                        value = value.replace(/(\d{2})(\d+)/, '($1) $2');
+                    } else if (value.length > 6 && value.length <= 10) {
+                        value = value.replace(/(\d{2})(\d{4})(\d+)/, '($1) $2-$3');
+                    } else if (value.length > 10) {
+                        value = value.replace(/(\d{2})(\d{5})(\d+)/, '($1) $2-$3');
+                    }
+                    e.target.value = value;
+                }
+            });
+
+            // Validação em tempo real
+            const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (!this.value.trim()) {
+                        this.style.borderColor = 'var(--erro-alerta)';
+                    } else {
+                        this.style.borderColor = 'var(--verde-confianca)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
